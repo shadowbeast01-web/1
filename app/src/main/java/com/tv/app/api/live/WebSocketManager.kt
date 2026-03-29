@@ -7,6 +7,7 @@ import com.tv.app.api.live.interfaces.IAudioPlayer
 import com.tv.app.api.live.interfaces.IMessageParser
 import com.tv.app.api.live.interfaces.IWebSocketManager
 import com.tv.app.ApiModelProvider
+import com.tv.app.Constants
 import com.zephyr.global_values.TAG
 import com.zephyr.log.logE
 import com.zephyr.net.toJson
@@ -21,6 +22,8 @@ import okhttp3.Response
 import okhttp3.WebSocket
 import okhttp3.WebSocketListener
 import okio.ByteString
+import java.net.InetSocketAddress
+import java.net.Proxy
 
 /**
  * 谷歌 genai live api 实现
@@ -32,7 +35,10 @@ abstract class WebSocketManager(
 ) : IWebSocketManager {
     private var webSocket: WebSocket? = null
     private val client by lazy {
-        OkHttpClient()
+        val proxy = Proxy(Proxy.Type.HTTP, InetSocketAddress(Constants.PROXY_HOST, Constants.PROXY_PORT))
+        OkHttpClient.Builder()
+            .proxy(proxy)
+            .build()
     }
 
     private var lastOnMsg = 0L

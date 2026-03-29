@@ -23,6 +23,8 @@ import com.zephyr.log.Logger
 import com.zephyr.log.logE
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.net.Proxy
+import java.net.InetSocketAddress
 
 
 class App : Application() {
@@ -72,6 +74,12 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
+
+        // Настройка системного прокси
+        System.setProperty("http.proxyHost", Constants.PROXY_HOST)
+        System.setProperty("http.proxyPort", Constants.PROXY_PORT.toString())
+        System.setProperty("https.proxyHost", Constants.PROXY_HOST)
+        System.setProperty("https.proxyPort", Constants.PROXY_PORT.toString())
 
         DynamicColors.applyToActivitiesIfAvailable(this)
 
