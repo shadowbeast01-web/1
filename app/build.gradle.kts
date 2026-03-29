@@ -51,8 +51,8 @@ dependencies {
 //    implementation("com.google.firebase:firebase-analytics")
 //    implementation("com.google.firebase:firebase-vertexai")
 
-    implementation("com.google.ai.client.generativeai:common:niki")
-    implementation("com.google.ai.client.generativeai:generativeai:niki")
+    implementation("com.google.ai.client.generativeai:common:0.9.0")
+    implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
 
     implementation(libs.shizuku.provider)
 
@@ -75,4 +75,5 @@ dependencies {
 
     implementation(libs.material)
     implementation(kotlin("reflect"))
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
 }
